@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Pasabuy Marketplace (React + Vite, Express + MongoDB)
 
 ## Status
@@ -75,3 +76,6 @@ admin (role=admin, enforced server-side): GET /admin/verifications, POST /admin/
 
 Payments are SIMULATED (hold/release/refund are ledger records only). No COD, no payment gateway.
 Security notes: bcrypt-hashed passwords, role and suspension re-checked from the DB on each request, admin cannot be registered publicly. Still to add before production: rate-limiting, helmet, HTTPS, CSRF protection for cookie auth, image upload limits/storage.
+=======
+# Pasabuy-in-Masbate-
+>>>>>>> 168ce0c8e2a602792bbf4a066d8641723809a9fe
