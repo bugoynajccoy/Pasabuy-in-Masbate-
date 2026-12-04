@@ -1,0 +1,9 @@
+/* The QR icon inside search bars. Kept apart from scanner.css on purpose: that file belongs to the lazy-loaded scanner and only
+   arrives after the first tap, so the button's own look must live in a stylesheet that loads with the page. */
+.pb-scan-btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(128, 128, 128, .14); color: var(--gh-fg, currentColor); line-height: 1; cursor: pointer; z-index: 2; transition: background .15s, transform .1s; -webkit-tap-highlight-color: transparent; }
+.pb-scan-btn:hover { background: rgba(128, 128, 128, .24); }
+.pb-scan-btn:active { transform: scale(.92); }
+.pb-scan-btn:focus-visible { outline: 2px solid var(--gh-green, #1f883d); outline-offset: 2px; }
+.pb-scan-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { .pb-scan-btn { transition: none; } }

@@ -1,0 +1,80 @@
+/* Compact admin: soft tinted cards, no borders, small type. Used by the three admin tabs (Dashboard, Users, Payments). */
+.ad-page { max-width: 1080px; }
+.ad-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.ad-head h4 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.ad-card { border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; padding: .8rem 1rem; background: transparent; }
+.ad-grid { display: grid; gap: .6rem; margin-bottom: .75rem; }
+.ad-kpis { grid-template-columns: repeat(2, 1fr); }
+.ad-attn { grid-template-columns: repeat(3, 1fr); }
+.ad-two { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .ad-kpis { grid-template-columns: repeat(4, 1fr); } .ad-two { grid-template-columns: 1fr 1fr; } }
+.ad-kpi .l { font-size: .74rem; color: var(--gh-muted); }
+.ad-kpi .v { font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+.ad-kpi .s { font-size: .72rem; color: var(--gh-muted); }
+.ad-attn a { display: flex; align-items: center; gap: .55rem; padding: .6rem .8rem; border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; background: transparent; color: inherit; text-decoration: none; }
+.ad-attn a:hover { background: var(--gh-hover-bg); }
+.ad-attn a.hot { background: rgba(255, 193, 7, .18); border-color: transparent; }
+.ad-attn .n { font-size: 1.2rem; font-weight: 800; line-height: 1; }
+.ad-attn .t { font-size: .75rem; line-height: 1.2; color: var(--gh-muted); }
+.ad-sub { margin: 0 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gh-muted); }
+
+.ad-chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .3rem; margin-bottom: .6rem; scrollbar-width: none; }
+.ad-chips::-webkit-scrollbar { display: none; }
+.ad-chips .pb-filter { flex: none; white-space: nowrap; }
+.ad-search { margin-bottom: .6rem; }
+.ad-search-ic { pointer-events: none; }                 /* decorative, like the icon button in the user's search bar */
+.ad-search .ad-search-ic svg { fill: none; width: 1.1rem; height: 1.1rem; } /* thin outline icon, not a solid disc */
+
+.ad-list { display: flex; flex-direction: column; }
+.ad-row { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .55rem .5rem; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; }
+button.ad-row:hover { background: var(--gh-hover-bg); }
+.ad-av { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; overflow: hidden; border-radius: 50%; background: var(--bs-primary, #059669); color: #fff; font-weight: 700; }
+.ad-av img { width: 100%; height: 100%; object-fit: cover; }
+.ad-main { flex: 1 1 auto; min-width: 0; }
+.ad-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; font-weight: 600; }
+.ad-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; color: var(--gh-muted); }
+.ad-meta { flex: none; text-align: right; font-size: .8rem; color: var(--gh-muted); }
+.ad-meta b { display: block; color: var(--gh-fg); font-size: .9rem; }
+.ad-rank { flex: none; width: 1.3rem; text-align: center; font-size: .85rem; font-weight: 700; color: var(--gh-muted); }
+.ad-empty { padding: 2rem 1rem; text-align: center; color: var(--gh-muted); }
+.ad-emoji { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 0 auto .6rem; border-radius: 50%; background: rgba(255, 193, 7, .25); font-size: 1.6rem; line-height: 1; } /* same soft yellow circle as the user's emoji button */
+.ad-error { margin-bottom: .75rem; padding: .6rem .8rem; border-radius: 1rem; background: rgba(218, 54, 51, .12); color: var(--gh-danger); font-size: .9rem; }
+
+/* side panel (bottom-to-top full screen on phones) */
+.ad-backdrop { position: fixed; inset: 0; z-index: 2000; display: flex; justify-content: flex-end; background: rgba(1, 4, 9, .5); }
+.ad-panel { display: flex; flex-direction: column; width: min(560px, 100%); height: 100dvh; background: var(--gh-canvas); color: var(--gh-fg); border-left: 2px solid rgba(128, 128, 128, .13); animation: ad-in .2s ease-out; }
+@keyframes ad-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ad-panel-head { display: flex; align-items: center; gap: .7rem; padding: max(.7rem, env(safe-area-inset-top, 0px)) 1rem .7rem; border-bottom: 2px solid rgba(128, 128, 128, .13); }
+.ad-panel-head .ad-main { line-height: 1.25; }
+.ad-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; }
+.ad-panel-foot { display: flex; gap: .5rem; padding: .7rem 1rem max(.7rem, env(safe-area-inset-bottom, 0px)); border-top: 2px solid rgba(128, 128, 128, .13); }
+.ad-sec { margin-bottom: 1.15rem; }
+.ad-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.ad-stats > div { padding: .5rem .25rem; border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; background: transparent; text-align: center; font-size: .72rem; color: var(--gh-muted); }
+.ad-stats b { display: block; font-size: 1.05rem; color: var(--gh-fg); }
+.ad-kv { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; font-size: .88rem; }
+.ad-kv dt { font-weight: 400; color: var(--gh-muted); }
+.ad-kv dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.ad-img { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; background: #000; }
+.ad-tl { margin: 0; padding: 0; list-style: none; font-size: .82rem; }
+.ad-tl li { padding: .3rem 0 .3rem .9rem; border-left: 2px solid rgba(128, 128, 128, .25); margin-left: .3rem; }
+.ad-tl small { display: block; color: var(--gh-muted); }
+.ad-note { font-size: .8rem; color: var(--gh-muted); }
+
+.ad-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .55rem .9rem; border: 0; border-radius: .375rem; background: rgba(128, 128, 128, .16); color: var(--gh-fg); font-size: .9rem; font-weight: 700; }
+.ad-btn:hover:not(:disabled) { filter: brightness(.95); }
+.ad-btn:disabled { opacity: .5; }
+.ad-btn.primary { background: #ffc107; color: #000; } /* same yellow as Home's btn-warning */
+.ad-btn.danger { background: var(--gh-danger); color: #fff; }
+.ad-btn.soft-danger { background: rgba(218, 54, 51, .14); color: var(--gh-danger); }
+.ad-btn.grow { flex: 1 1 0; }
+.ad-btn.sm { padding: .35rem .7rem; font-size: .82rem; }
+
+.ad-dialog-bg { position: fixed; inset: 0; z-index: 2200; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(1, 4, 9, .55); }
+.ad-dialog { width: min(420px, 100%); padding: 1.1rem; border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; background: var(--gh-canvas); color: var(--gh-fg); box-shadow: var(--gh-shadow-lg); }
+.ad-dialog textarea, .ad-dialog input { display: block; width: 100%; margin: .5rem 0 .75rem; padding: .6rem .75rem; border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; outline: 0; background: transparent; color: var(--gh-fg); resize: none; }
+.ad-dialog textarea:focus, .ad-dialog input:focus { border-color: var(--gh-blue); box-shadow: 0 0 0 3px var(--gh-focus); } /* same focus as the theme's form-control */
+@media (prefers-reduced-motion: reduce) { .ad-panel { animation: none; } }
+
+/* The existing chart cards get the same borderless tinted look as everything else on these tabs. */
+.ad-page .chart-card { border: 2px solid rgba(128, 128, 128, .13); border-radius: 1rem; background: transparent; box-shadow: none; }

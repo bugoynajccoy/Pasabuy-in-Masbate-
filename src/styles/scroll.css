@@ -1,0 +1,20 @@
+/* Modern, minimal scrollbars.
+   Desktop: thin, rounded, transparent track; the thumb only appears while hovering or scrolling.
+   Phones / touch: no scrollbar at all (scrolling still works), like Instagram and TikTok. */
+html, html * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+html *:hover, html [data-scrolling], html[data-scrolling] { scrollbar-color: color-mix(in srgb, var(--gh-muted, #8c959f) 55%, transparent) transparent; }
+html, html * { transition: scrollbar-color .25s; }
+
+/* WebKit fallback (older Safari / Chromium without scrollbar-color) */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  *::-webkit-scrollbar-track, *::-webkit-scrollbar-corner { background: transparent; }
+  *::-webkit-scrollbar-thumb { background-color: transparent; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+  *:hover::-webkit-scrollbar-thumb, [data-scrolling]::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--gh-muted, #8c959f) 55%, transparent); }
+}
+
+/* Phones and touch devices: hide scrollbars entirely */
+@media (max-width: 991.98px), (hover: none) and (pointer: coarse) {
+  html, html * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+}

@@ -1,0 +1,6 @@
+/* Home feed filter (All / Requests / Trips): the active one is dark, not green. */
+.pb-filter { padding: .3rem .85rem; border: 0; border-radius: 10px; font-size: .875rem; font-weight: 600; background: rgba(128, 128, 128, .12); color: var(--gh-fg); transition: background .15s, color .15s; }
+.pb-filter:hover { background: rgba(128, 128, 128, .2); }
+.pb-filter.on, .pb-filter.on:hover { background: var(--gh-fg); color: var(--gh-canvas); } /* near-black chip in light mode, light chip in dark mode */
+.pb-filter:focus-visible { outline: 2px solid var(--gh-fg); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pb-filter { transition: none; } }

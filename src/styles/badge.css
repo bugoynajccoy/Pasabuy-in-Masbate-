@@ -1,0 +1,5 @@
+/* Status pills ("In transit", "Awaiting approval", ...): text dead-center in the pill, whatever the surrounding line-height or font. */
+.badge.rounded-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1; padding: .42em .8em; vertical-align: middle; white-space: nowrap; text-align: center;
+}

@@ -1,0 +1,135 @@
+/* Forms follow public/bootstrap/css/github-theme.css (Primer tokens, light + dark). No hard-coded colors, so dark mode just works. */
+.pb-field { border: 1px solid var(--gh-border) !important; background: var(--gh-subtle) !important; color: var(--gh-fg) !important; border-radius: 6px !important; padding: .5rem .75rem; box-shadow: none !important; transition: border-color .15s, box-shadow .15s, background .15s; }
+.pb-field::placeholder { color: var(--gh-muted); opacity: 1; }
+.pb-field:focus { background: var(--gh-canvas) !important; border-color: var(--gh-blue) !important; box-shadow: 0 0 0 3px var(--gh-focus) !important; }
+.pb-label { font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--gh-muted); }
+.pb-card { border: 1px solid var(--gh-border); border-radius: 8px; background: var(--gh-canvas); }
+
+/* input groups (₱ budget, quantity stepper) */
+.pb-group { flex-wrap: nowrap; border: 1px solid var(--gh-border); border-radius: 6px; background: var(--gh-subtle); overflow: hidden; }
+.pb-group:focus-within { border-color: var(--gh-blue); box-shadow: 0 0 0 3px var(--gh-focus); }
+.pb-group .input-group-text, .pb-group .form-control, .pb-group .btn { border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--gh-fg) !important; box-shadow: none !important; }
+.pb-group .input-group-text { color: var(--gh-muted) !important; }
+.pb-group .btn { font-weight: 600; background: var(--gh-btn-bg) !important; color: var(--gh-btn-text) !important; }
+.pb-group .btn:hover { background: var(--gh-btn-hover) !important; }
+.pb-group .btn:first-child { border-right: 1px solid var(--gh-border) !important; }
+.pb-group .btn:last-child { border-left: 1px solid var(--gh-border) !important; }
+.pb-group .form-control { outline: 0; min-width: 0; flex: 1 1 auto; width: 1%; }
+
+/* Budget + Quantity: always two columns, even on a phone. The qty number stays readable. */
+.pb-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
+.pb-two .pb-group .btn { padding-left: .6rem; padding-right: .6rem; }
+.pb-qty { min-width: 2ch; padding-left: .25rem !important; padding-right: .25rem !important; font-size: 1rem; font-weight: 700; text-align: center; color: var(--gh-fg) !important; -webkit-text-fill-color: var(--gh-fg); opacity: 1; }
+@media (max-width: 400px) { .pb-two .pb-group .input-group-text { padding-left: .5rem; padding-right: .4rem; } .pb-two .pb-group .btn { padding-left: .5rem; padding-right: .5rem; } }
+
+.pb-chip { border-radius: 999px; padding: .25rem .8rem; font-weight: 500; font-size: .85rem; }
+
+/* place picker (tap to open the map) */
+.pb-place { width: 100%; display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border: 1px solid var(--gh-border); border-radius: 6px; background: var(--gh-subtle); text-align: left; color: var(--gh-fg); transition: border-color .15s, background .15s; }
+.pb-place:hover { background: var(--gh-hover-bg); }
+.pb-place.has { background: var(--gh-green-subtle); border-color: var(--gh-green); }
+.pb-place-icon { width: 36px; height: 36px; flex: none; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: var(--gh-btn-bg); border: 1px solid var(--gh-border); color: var(--gh-muted); }
+.pb-place.has .pb-place-icon { background: var(--gh-green); border-color: var(--gh-green); color: #fff; }
+.pb-place-go { color: var(--gh-muted); font-size: 1.4rem; line-height: 1; }
+
+/* map sheet */
+.pb-sheet { background: var(--gh-canvas); color: var(--gh-fg); border: 1px solid var(--gh-border); border-radius: 12px 12px 0 0; box-shadow: var(--gh-shadow-lg); }
+@media (min-width: 768px) { .pb-sheet { border-radius: 12px; } }
+.pb-handle { width: 42px; height: 4px; border-radius: 3px; background: var(--gh-border); margin: 10px auto 0; }
+.pb-picked { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: 6px; background: var(--gh-subtle); border: 1px solid var(--gh-border); }
+
+/* real map: official PSA/NAMRIA municipality boundaries (bundled, works offline) + optional satellite / street tiles */
+.pb-map { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--gh-border); background: var(--gh-inset); }
+.pb-map .leaflet-container { background: var(--gh-inset); font-family: inherit; }
+.pb-map .leaflet-control-zoom { border: 1px solid var(--gh-border) !important; border-radius: 6px; overflow: hidden; box-shadow: var(--gh-shadow-lg); }
+.pb-map .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; border: 0; background: var(--gh-btn-bg); color: var(--gh-btn-text); }
+.pb-map .leaflet-control-zoom a:hover { background: var(--gh-btn-hover); }
+.pb-map .leaflet-control-zoom a + a { border-top: 1px solid var(--gh-border); }
+.pb-map .leaflet-control-attribution { font-size: 9px; background: var(--gh-canvas); color: var(--gh-muted); opacity: .9; border-radius: 6px 0 0 0; max-width: 85%; }
+.pb-map .leaflet-control-attribution a { color: var(--gh-blue); }
+.pb-label-pin { background: none; border: 0; pointer-events: none; }
+.pb-label-pin span { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--gh-fg); text-shadow: 0 0 3px var(--gh-canvas), 0 0 3px var(--gh-canvas), 0 0 2px var(--gh-canvas); }
+.pb-label-pin.on span { color: #fff; background: var(--gh-green); padding: 1px 8px; border-radius: 999px; text-shadow: none; }
+.pb-map.mode-satellite .pb-label-pin span { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+.pb-map.mode-satellite .pb-label-pin.on span { text-shadow: none; }
+.pb-layers { position: absolute; top: 10px; left: 10px; z-index: 800; display: flex; border: 1px solid var(--gh-border); border-radius: 6px; overflow: hidden; box-shadow: var(--gh-shadow-lg); }
+.pb-layers button { border: 0; padding: 5px 10px; font-size: 12px; font-weight: 600; background: var(--gh-btn-bg); color: var(--gh-btn-text); }
+.pb-layers button + button { border-left: 1px solid var(--gh-border); }
+.pb-layers button.on { background: var(--gh-green); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-bs-theme=light]) .pb-map.mode-street .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.8); } }
+.pb-quick { display: flex; gap: .35rem; overflow-x: auto; padding: .1rem 0 .5rem; scrollbar-width: thin; }
+.pb-quick button { flex: none; }
+
+/* Trip / Request badges: solid GitHub colors, readable in light and dark mode */
+.pb-badge { display: inline-block; padding: .3em .85em; border-radius: 999px; font-size: .75rem; font-weight: 600; line-height: 1.25; color: #fff; border: 1px solid rgba(255,255,255,.55); white-space: nowrap; }
+.pb-badge.request { background: var(--gh-green, #1f883d); }
+.pb-badge.trip { background: var(--gh-blue, #0969da); }
+
+/* Messenger-style chat: header on top, only the messages scroll, message box sits just above the keyboard */
+.pb-chat { display: flex; flex-direction: column; background: var(--gh-canvas); height: 100dvh; }
+.pb-chat-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.pb-chat-head, .pb-chat-foot { flex: 0 0 auto; }
+.pb-chat-foot { padding-bottom: max(.5rem, env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 991.98px) {
+  .pb-chat { position: fixed; left: 0; right: 0; top: var(--pb-vvt, 0px); height: var(--pb-vvh, 100dvh); z-index: 1020; }
+  body.pb-chat-open { overflow: hidden; }
+}
+
+/* Instagram-style desktop home: centered feed + sticky right column */
+@media (min-width: 992px) { .pb-home-feed { width: 100%; max-width: 630px; margin: 0 auto; } }
+@media (min-width: 1200px) {
+  .pb-home-cols { display: flex; justify-content: center; align-items: flex-start; gap: 2.5rem; padding: 1rem 1rem 3rem; }
+  .pb-home-feed { flex: 0 1 630px; min-width: 0; margin: 0; }
+  .pb-home-rail { flex: 0 0 320px; position: sticky; top: 1rem; }
+}
+.pb-rail-me { display: flex; align-items: center; gap: .75rem; padding: .5rem; border-radius: 8px; color: var(--gh-fg); }
+.pb-rail-me:hover { background: var(--gh-hover-bg); }
+.pb-rail-map { position: relative; border: 1px solid var(--gh-border); border-radius: 8px; background: var(--gh-inset); padding: .5rem; }
+.pb-rail-map svg { width: 100%; height: auto; max-height: 56vh; display: block; margin: 0 auto; }
+.pb-rail-town { stroke: var(--gh-muted); stroke-width: .8; stroke-linejoin: round; cursor: pointer; outline: none; transition: filter .12s; }
+.pb-rail-town:hover, .pb-rail-town:focus-visible { stroke: var(--gh-blue); stroke-width: 2; filter: brightness(.94); }
+.pb-rail-town.on { stroke: var(--gh-blue); stroke-width: 2.5; }
+.pb-rail-tip { position: absolute; left: 8px; bottom: 6px; right: 8px; font-size: 12px; color: var(--gh-muted); pointer-events: none; }
+.pb-rail-tip b { color: var(--gh-fg); }
+.pb-rail-row { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem .6rem; border: 0; border-radius: 6px; background: transparent; color: var(--gh-fg); text-align: left; }
+.pb-rail-row:hover { background: var(--gh-hover-bg); }
+.pb-rail-row.on { background: var(--gh-green-subtle); font-weight: 600; }
+.pb-badge-count { min-width: 1.6em; padding: 0 .5em; border-radius: 999px; background: var(--gh-btn-bg); border: 1px solid var(--gh-border); font-size: .75rem; text-align: center; }
+
+/* Post card: ... button + dropdown (Facebook style) and the in-app delete confirm box, all on GitHub theme tokens */
+.pb-dots { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--gh-muted); transition: background .15s, color .15s; }
+.pb-dots:hover, .pb-dots[aria-expanded=true] { background: var(--gh-hover-bg); color: var(--gh-fg); }
+.pb-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 1040; min-width: 190px; padding: 6px; border: 1px solid var(--gh-border); border-radius: 12px; background: var(--gh-canvas); box-shadow: var(--gh-shadow-lg); }
+.pb-menu-item { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .55rem .7rem; border: 0; border-radius: 8px; background: transparent; color: var(--gh-fg); font-weight: 600; text-align: left; }
+.pb-menu-item:hover { background: var(--gh-hover-bg); }
+.pb-menu-item.danger { color: var(--gh-danger); }
+.pb-confirm-backdrop { position: fixed; inset: 0; z-index: 2100; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(1, 4, 9, .55); }
+.pb-confirm { width: 100%; max-width: 360px; padding: 1.25rem; border: 1px solid var(--gh-border); border-radius: 14px; background: var(--gh-canvas); color: var(--gh-fg); box-shadow: var(--gh-shadow-lg); }
+
+/* Post form only: green (the theme's button green) instead of blue for the glow around a selected field and the tab focus ring */
+.pb-green .form-control:focus, .pb-green .form-select:focus, .pb-green .form-check-input:focus, .pb-green .pb-field:focus { border-color: var(--gh-green) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gh-green) 35%, transparent) !important; }
+.pb-green .pb-group:focus-within { border-color: var(--gh-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gh-green) 35%, transparent); }
+.pb-green .pb-seg-btn:focus-visible { outline-color: var(--gh-green); }
+/* Post form fields that follow the sign-up look keep the theme's normal focus glow (the pickers inside keep the green one) */
+.pb-green .form-control.pb-plain:focus { border-color: var(--gh-blue) !important; box-shadow: 0 0 0 3px var(--gh-focus) !important; }
+
+/* Post type tabs (I need an item / I'm traveling): one rounded track, a green pill (same green as the buttons) slides behind the selected tab */
+.pb-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid var(--gh-border); border-radius: 999px; background: var(--gh-subtle); }
+.pb-seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 2); border-radius: 999px; background: var(--gh-green); box-shadow: var(--gh-shadow); transition: transform .28s cubic-bezier(.4, 0, .2, 1); }
+.pb-seg-btn { position: relative; z-index: 1; border: 0; background: transparent; padding: .5rem .75rem; border-radius: 999px; font-weight: 600; color: var(--gh-muted); transition: color .2s; }
+.pb-seg-btn:hover { color: var(--gh-fg); }
+.pb-seg-btn.on, .pb-seg-btn.on:hover { color: #fff; }
+.pb-seg-btn:focus-visible { outline: 2px solid var(--gh-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pb-seg-thumb, .pb-seg-btn { transition: none; } }
+
+/* Mobile bottom bar: active tab = golden brown (dark goldenrod) icon + label, no background (thick icon + bold label are set in MobileTabBar) */
+.pb-tab-on, .pb-tab-on:hover, .pb-tab-on:focus { color: #b8860b !important; background: none; box-shadow: none; }
+
+/* Chat details: the boxes that open under Report / Block / Delete follow the GitHub theme (readable in dark mode) */
+.pb-subpanel { background: var(--gh-subtle) !important; color: var(--gh-fg); border-top: 1px solid var(--gh-border); border-bottom: 1px solid var(--gh-border); }
+.pb-subpanel .form-check-label, .pb-subpanel .fw-bold { color: var(--gh-fg); }
+
+/* Price + quantity row: compact, not stretched across the whole sheet */
+.pb-pq { display: flex; align-items: flex-end; gap: .75rem; }
+.pb-pq > :first-child { flex: 1 1 0; min-width: 0; max-width: 190px; }
+.pb-pq > :last-child { flex: 0 0 auto; width: 128px; }

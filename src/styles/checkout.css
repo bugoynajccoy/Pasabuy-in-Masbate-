@@ -1,0 +1,14 @@
+/* The mock payment checkout is ALWAYS light, even when the app or the phone is in dark mode.
+   (The app theme turns .bg-white dark and body text light, which made the checkout black with unreadable text.) */
+.mc-root, .mc-root * { color-scheme: light; }
+.mc-root { color: #1c1e21; }
+.mc-root .bg-white { background-color: #fff !important; }
+.mc-root .text-secondary { color: #65676b !important; }
+.mc-root .text-white { color: #fff !important; }
+.mc-root .fw-bold, .mc-root .fw-semibold, .mc-root h4, .mc-root h5, .mc-root .display-6 { color: inherit; }
+.mc-root .form-control, .mc-root .input-group-text { background-color: #fff; color: #1c1e21; border-color: #ccd0d5; }
+.mc-root .form-control::placeholder { color: #8a8d91; }
+.mc-root .btn-light { background-color: #eef0f4; color: #1c1e21; border-color: transparent; }
+.mc-root .btn-light:hover, .mc-root .btn-light:active { background-color: #e0e3e9; color: #1c1e21; }
+.mc-root .btn-link { color: #0b6bff; }
+.mc-root hr { border-color: #e4e6eb; opacity: 1; }

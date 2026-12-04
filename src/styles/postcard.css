@@ -1,0 +1,21 @@
+/* YouTube-style post card: no border and no background at rest; on hover a soft rounded background
+   fades in, tinted with the photo's average color (--pb-tint is set per card by useImageTint). */
+.pb-post {
+  padding: 8px;
+  border-radius: 14px;
+  background-color: transparent;
+  transition: background-color .25s ease;
+}
+.pb-post-media { border-radius: 12px; }
+
+/* Touch screens have no hover, so the tint only applies where a real pointer exists. */
+@media (hover: hover) {
+  .pb-post:hover { background-color: var(--pb-tint, var(--gh-hover-bg, rgba(128, 128, 128, .12))); }
+}
+/* Phones: no hover, so the same tint shows while a finger is touching anywhere on the card, including its buttons (like, comment, send, offer...),
+   and fades out when the finger lifts. (:active also matches the card while one of its children is pressed.) */
+.pb-post { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) {
+  .pb-post:active { background-color: var(--pb-tint, var(--gh-hover-bg, rgba(128, 128, 128, .12))); }
+}
+@media (prefers-reduced-motion: reduce) { .pb-post { transition: none; } }

@@ -1,0 +1,75 @@
+/* Admin chrome reuses Home's markup + the GitHub theme (github-theme.css). Only layout and a few theme-token hooks live here. */
+:root { --admin-active: rgba(255, 193, 7, 0.18); /* same highlight as Home's active sidebar row */ }
+@media (prefers-color-scheme: dark) { :root:not([data-bs-theme=light]) { --admin-active: rgba(187, 128, 9, 0.22); } }
+
+
+/* Desktop sidebar: Home's width (2/12 columns) but never narrower than the longest admin label needs */
+.admin-sidebar { width: max(16.666667%, 276px); flex: 0 0 max(16.666667%, 276px); position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; }
+.admin-foot { border-top: 2px solid var(--gh-border); }
+.admin-foot .list-group-item { border: 0; }
+
+/* Let wide tables scroll inside their own box instead of widening the page */
+.admin-main { min-width: 0; }
+.admin-content { max-width: 1200px; width: 100%; }
+
+/* Mobile bars (the markup matches Home; these only add the active pill and safe-area padding) */
+.admin-tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 1020; }
+.admin-tab { padding: 6px 2px 4px; line-height: 1.1; white-space: nowrap; }
+.admin-tab-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 30px; }
+/* mobile.css lays the user bar out as 5 columns; the admin bar has fewer tabs, so use its own column count */
+@media (max-width: 991.98px) { nav.navbar.sticky-bottom.d-lg-none.admin-tabbar .navbar-nav > div { grid-template-columns: repeat(var(--admin-cols, 4), minmax(0, 1fr)); } }
+.admin-tab:focus-visible, #sidebar a:focus-visible { outline: 2px solid var(--gh-blue); outline-offset: -2px; }
+
+/* "More" bottom sheet (same look as the theme's offcanvas) */
+.admin-sheet-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(1, 4, 9, 0.55); display: flex; align-items: flex-end; }
+.admin-sheet { width: 100%; max-height: 85vh; overflow-y: auto; border: 2px solid var(--gh-border); border-radius: 1rem 1rem 0 0; box-shadow: var(--gh-shadow-lg); padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); animation: admin-sheet-up 0.18s ease-out; }
+.admin-sheet .list-group-item { color: var(--gh-fg); background: transparent; border: 0; }
+.admin-sheet .list-group-item:hover { background: var(--gh-hover-bg); }
+@keyframes admin-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .admin-sheet { animation: none; } }
+
+/* ---------- Modern admin charts (SVG / CSS, theme-token based) ---------- */
+.chart-card { border-radius: 0.75rem; transition: box-shadow 0.2s, transform 0.2s; }
+.chart-card:hover { box-shadow: var(--gh-shadow-lg); }
+.chart-badge { font-size: 0.75rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--gh-green-subtle); color: var(--gh-green-fg); white-space: nowrap; }
+.chart-wrap { position: relative; }
+.chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-grid { stroke: var(--gh-border-muted); stroke-dasharray: 3 4; }
+.chart-tick { fill: var(--gh-muted); font-size: 11px; }
+.chart-cursor { stroke: var(--gh-border); stroke-dasharray: 3 3; }
+.chart-dot { transition: r 0.15s; }
+.chart-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: chart-draw 1.1s ease-out forwards; }
+.chart-area { opacity: 0; animation: chart-fade 0.8s 0.4s ease-out forwards; }
+.chart-tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; background: var(--gh-canvas); border: 1px solid var(--gh-border); border-radius: 8px; padding: 4px 10px; box-shadow: var(--gh-shadow-lg); text-align: center; line-height: 1.2; white-space: nowrap; }
+
+.col-chart { position: relative; height: 220px; padding-left: 32px; }
+.col-chart-grid { position: absolute; inset: 0 0 26px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.col-chart-grid span { border-top: 1px dashed var(--gh-border-muted); height: 0; position: relative; }
+.col-chart-grid em { position: absolute; left: 0; top: -8px; font-style: normal; font-size: 11px; color: var(--gh-muted); }
+.col-chart-bars { position: relative; height: calc(100% - 26px); display: flex; align-items: stretch; justify-content: space-around; gap: 12px; }
+.col-bar-wrap { flex: 1; max-width: 72px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; outline: none; transition: opacity 0.15s; }
+.col-bar-wrap.dim { opacity: 0.45; }
+.col-bar-wrap:focus-visible .col-bar { outline: 2px solid var(--gh-blue); }
+.col-bar { width: 100%; min-height: 3px; border-radius: 8px 8px 0 0; transform-origin: bottom; animation: chart-grow 0.6s ease-out backwards; }
+.col-bar-val { font-size: 12px; font-weight: 600; height: 20px; line-height: 20px; }
+.col-bar-label { position: absolute; bottom: -22px; font-size: 11px; color: var(--gh-muted); text-transform: capitalize; white-space: nowrap; }
+
+.donut-layout { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+.donut-svg { width: 180px; height: 180px; flex: 0 0 auto; }
+.donut-seg { transition: stroke-width 0.15s, stroke-dasharray 0.6s; cursor: pointer; }
+.donut-num { fill: var(--gh-fg); font-size: 28px; font-weight: 700; }
+.donut-legend { list-style: none; margin: 0; padding: 0; flex: 1 1 160px; min-width: 160px; }
+.donut-legend li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; cursor: default; }
+.donut-legend li.active, .donut-legend li:hover { background: var(--gh-hover-bg); }
+.donut-legend .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+
+.stat-card { border-radius: 0.75rem; border-left: 4px solid var(--stat-accent, var(--gh-blue)); transition: transform 0.15s, box-shadow 0.15s; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--gh-shadow-lg); }
+.stat-card.tone-green { --stat-accent: var(--gh-green); }
+.stat-card.tone-amber { --stat-accent: var(--gh-attention-fg); }
+.stat-card.tone-red { --stat-accent: var(--gh-danger); }
+
+@keyframes chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes chart-fade { to { opacity: 1; } }
+@keyframes chart-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .chart-line, .chart-area, .col-bar { animation: none; stroke-dashoffset: 0; opacity: 1; } .chart-card, .stat-card { transition: none; } }

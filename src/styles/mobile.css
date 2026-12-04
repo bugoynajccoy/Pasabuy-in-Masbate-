@@ -1,0 +1,17 @@
+/* Phone bottom navigation bar: always pinned to the very bottom of the screen.
+   `sticky-bottom` only sticks to the end of the page content, so on short pages (profile, empty messages) the bar floated mid-screen. */
+@media (max-width: 991.98px) {
+  nav.navbar.sticky-bottom.d-lg-none {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030;
+    padding-bottom: env(safe-area-inset-bottom, 0px); /* keeps icons clear of the iPhone home bar */
+  }
+  /* Five equal columns (Home, Search, +, Messages, Profile): every icon is centred in its own column, so the gaps between icons are identical. */
+  nav.navbar.sticky-bottom.d-lg-none > .container { padding-left: .25rem; padding-right: .25rem; }
+  nav.navbar.sticky-bottom.d-lg-none .navbar-nav > div { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; justify-items: center; gap: 0; }
+  nav.navbar.sticky-bottom.d-lg-none li.nav-item:not(.bg-warning-subtle) { width: 100%; min-width: 0; display: flex; justify-content: center; }
+  nav.navbar.sticky-bottom.d-lg-none li.nav-item:not(.bg-warning-subtle) > .nav-link { width: calc(100% - 6px); max-width: 88px; padding: .45rem 0; margin: .35rem 0; white-space: nowrap; }
+  /* Very narrow phones (320px): a slightly smaller label so "Messages" still fits its column. */
+  @media (max-width: 340px) { nav.navbar.sticky-bottom.d-lg-none li.nav-item > .nav-link small { font-size: .75rem; } }
+  /* Room under the content so the last items are not hidden behind the fixed bar, and short pages still fill the screen. */
+  #root:has(nav.navbar.sticky-bottom.d-lg-none) { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+}

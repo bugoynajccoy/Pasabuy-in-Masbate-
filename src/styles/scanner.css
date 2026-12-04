@@ -1,0 +1,22 @@
+/* QR scanner: full-screen camera with a dimmed mask, corner marks and a sweeping line. */
+
+.pb-scan { position: fixed; inset: 0; z-index: 4000; display: flex; flex-direction: column; background: #000; color: #fff; }
+.pb-scan-head { position: relative; z-index: 2; display: flex; align-items: center; gap: .75rem; padding: max(.6rem, env(safe-area-inset-top, 0px)) .75rem .6rem; }
+.pb-scan-x { width: 40px; height: 40px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .16); color: #fff; }
+.pb-scan-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.pb-scan-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pb-scan-frame { position: absolute; left: 50%; top: 50%; width: min(70vw, 320px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 24px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); }
+.pb-scan-frame i { position: absolute; width: 36px; height: 36px; border: 4px solid #fff; }
+.pb-scan-frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 24px; }
+.pb-scan-frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 24px; }
+.pb-scan-frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 24px; }
+.pb-scan-frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 24px; }
+.pb-scan-line { position: absolute; left: 10%; right: 10%; height: 2px; border-radius: 2px; background: var(--gh-green, #1f883d); box-shadow: 0 0 10px var(--gh-green, #1f883d); animation: pb-sweep 2.2s ease-in-out infinite alternate; }
+@keyframes pb-sweep { from { top: 12%; } to { top: 88%; } }
+.pb-scan-foot { padding: 1rem 1rem max(1.25rem, env(safe-area-inset-bottom, 0px)); text-align: center; background: #000; }
+.pb-scan-msg { min-height: 2.6em; margin: 0 auto .8rem; max-width: 360px; font-size: .92rem; color: rgba(255, 255, 255, .85); }
+.pb-scan-up { padding: .6rem 1.1rem; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font-weight: 600; }
+.pb-scan-up:hover { background: rgba(255, 255, 255, .24); }
+@media (prefers-reduced-motion: reduce) { .pb-scan-line { animation: none; top: 50%; } }
+.pb-scan svg { width: 1.25rem; height: 1.25rem; flex: none; fill: currentColor; } /* explicit size: never depends on the .bi helper classes */
+.pb-scan-up { display: inline-flex; align-items: center; gap: .5rem; }

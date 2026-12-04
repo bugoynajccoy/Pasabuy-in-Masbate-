@@ -1,0 +1,14 @@
+/* Transaction form card in the chat: soft tinted surface, no border, rounded corners. Inner panels sit on the page color so they read as lifted. */
+.pb-txcard { width: 100%; padding: 1rem 1.1rem 1.1rem; border: 0; border-radius: 20px; background: rgba(255, 193, 7, .11); color: var(--gh-fg); }
+.pb-txcard-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gh-muted); }
+.pb-txcard-price { font-size: 1.25rem; font-weight: 800; line-height: 1.1; white-space: nowrap; color: var(--gh-fg); }
+.pb-txcard-rows { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: .9rem 0 .9rem; }
+.pb-txcard-rows dt { margin: 0; font-weight: 400; font-size: .85rem; color: var(--gh-muted); }
+.pb-txcard-rows dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.pb-inner { background: var(--gh-canvas); border: 0; }
+
+.pb-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: .9rem; }
+.pb-step i { display: block; height: 5px; border-radius: 999px; background: rgba(128, 128, 128, .25); }
+.pb-step.on i { background: var(--bs-warning, #ffc107); }
+.pb-step span { display: block; margin-top: .3rem; font-size: .68rem; text-align: center; color: var(--gh-muted); white-space: nowrap; }
+.pb-step.now span { font-weight: 700; color: var(--gh-fg); }
